@@ -1,0 +1,9 @@
+apiVersion: daikoku.io/v1
+kind: team
+spec:
+  _id: team-e2e-catalogue
+  _tenant: default
+  type: Organization
+  name: Équipe Catalogue
+  contact: catalogue@dundermifflin.com
+  verified: true

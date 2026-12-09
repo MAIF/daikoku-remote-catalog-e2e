@@ -1,7 +1,7 @@
 # Daikoku remote catalog test fixtures
 
 This repository is read by the end-to-end tests of [Daikoku](https://github.com/MAIF/daikoku), the
-developer portal of Otoroshi. Its files are a remote catalog: the tests load them through the GitHub
+developer portal of Otoroshi. Its files are remote catalogs: the tests load them through the GitHub
 source of a catalog, the way a tenant would.
 
 ## Why it exists
@@ -9,8 +9,8 @@ source of a catalog, the way a tenant would.
 Daikoku can deploy teams, APIs, usage plans and API keys from files kept in a Git repository. With
 the **One folder per team** option, a repository is shared by several teams: each team declares its
 entities in its own folder under `teams/`, and Daikoku refuses an entity that belongs to another
-team. With **Folders named after the team**, that folder carries the readable id of the team instead
-of its technical id.
+team. With **Folders named after the team**, that folder carries the readable id of the team (the
+slug of its name) instead of its technical id.
 
 Checking this behaviour needs a real repository read through the real GitHub API. This one exists
 only for that purpose.
@@ -23,6 +23,17 @@ only for that purpose.
   link the two.
 - This is not a template to copy. For examples of catalog files, see the
   [Daikoku documentation](https://maif.github.io/daikoku/docs/usages/tenantusage/remote-catalogs/files).
+
+## Layout
+
+Each folder at the root is one catalog, selected by the `path` of the source. All of them are read
+with **One folder per team** and **Folders named after the team**, on the tenant `default`.
+
+| Folder | Content | Expected result |
+|---|---|---|
+| `valid/` | the team "Équipe Catalogue" in `teams/equipe-catalogue/`, with an API of that team | accepted |
+| `other-team/` | an API of "Équipe Autre" declared in the folder of "Équipe Catalogue" | refused, the API belongs to another team |
+| `folder-by-id/` | "Équipe Catalogue" in a folder named by its id, `teams/team-e2e-catalogue/` | refused, the folder matches no team |
 
 ## Used by
 

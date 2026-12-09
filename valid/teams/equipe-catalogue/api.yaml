@@ -1,0 +1,7 @@
+apiVersion: daikoku.io/v1
+kind: api
+spec:
+  _id: api-e2e-catalogue
+  _tenant: default
+  team: team-e2e-catalogue
+  name: Catalogue E2E
