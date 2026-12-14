@@ -1,7 +1,7 @@
 apiVersion: daikoku.io/v1
 kind: cms-page
 spec:
-  _id: cms-auth-login
+  _id: home-page
   _tenant: default
   name: Home
   path: /
