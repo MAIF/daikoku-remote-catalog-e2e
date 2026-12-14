@@ -35,7 +35,7 @@ per team** and **Folders named after the team**; `cms-auth-pages/` is read witho
 | `valid/` | the team "Équipe Catalogue" in `teams/equipe-catalogue/`, with an API of that team | accepted |
 | `other-team/` | an API of "Équipe Autre" declared in the folder of "Équipe Catalogue" | refused, the API belongs to another team |
 | `folder-by-id/` | "Équipe Catalogue" in a folder named by its id, `teams/team-e2e-catalogue/` | refused, the folder matches no team |
-| `cms-auth-pages/` | CMS pages at `/auth/login`, `/auth/signup`, `/auth/reset` and `/auth/reset-password`, from the templates of the Daikoku documentation | accepted, they replace the sign in, sign up and password reset screens |
+| `cms-auth-pages/` | CMS pages at `/auth/login`, `/auth/signup`, `/auth/reset` and `/auth/reset-password`, from the templates of the Daikoku documentation, and a home page at `/` | accepted, they replace the sign in, sign up and password reset screens; the home page is shown at `/`, also after signing in |
 
 ## Used by
 
