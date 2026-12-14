@@ -26,15 +26,18 @@ only for that purpose.
 
 ## Layout
 
-Each folder at the root is one catalog, selected by the `path` of the source. All of them are read
-with **One folder per team** and **Folders named after the team**, on the tenant `default`.
+Each folder at the root is one catalog, selected by the `path` of the source, on the tenant
+`default`. The team folders (`valid/`, `other-team/`, `folder-by-id/`) are read with **One folder
+per team** and **Folders named after the team**; `cms-auth-pages/` is read without them.
 
 | Folder | Content | Expected result |
 |---|---|---|
 | `valid/` | the team "Équipe Catalogue" in `teams/equipe-catalogue/`, with an API of that team | accepted |
 | `other-team/` | an API of "Équipe Autre" declared in the folder of "Équipe Catalogue" | refused, the API belongs to another team |
 | `folder-by-id/` | "Équipe Catalogue" in a folder named by its id, `teams/team-e2e-catalogue/` | refused, the folder matches no team |
+| `cms-auth-pages/` | CMS pages at `/auth/login`, `/auth/signup`, `/auth/reset` and `/auth/reset-password`, from the templates of the Daikoku documentation | accepted, they replace the sign in, sign up and password reset screens |
 
 ## Used by
 
 - `daikoku/javascript/tests/specs-local/remote-catalogs.spec.ts` in MAIF/daikoku
+- `daikoku/javascript/tests/specs-local/cms-auth.spec.ts` in MAIF/daikoku
